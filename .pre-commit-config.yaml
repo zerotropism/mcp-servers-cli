@@ -7,20 +7,23 @@ repos:
         entry: uv run --frozen ruff check --fix
         language: system
         types_or: [python, pyi, jupyter]
+      # Markdown too: `ruff format --check .` in CI also formats the Python blocks of a README.
       - id: ruff-format
         name: ruff format
         entry: uv run --frozen ruff format
         language: system
-        types_or: [python, pyi, jupyter]
+        types_or: [python, pyi, jupyter, markdown]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      # Commits go on a branch. A new repo makes its first commit with SKIP=no-commit-to-branch
+      # Commits go on a branch: main changes only by pull request, from a new repo's first (P14).
       - id: no-commit-to-branch
       - id: check-added-large-files
         args: [--maxkb=5000]
       - id: end-of-file-fixer
       - id: trailing-whitespace
+        # Two trailing spaces are a line break in Markdown.
+        args: [--markdown-linebreak-ext=md]
       - id: check-yaml
   - repo: local
     hooks:
